@@ -1,0 +1,13 @@
+# Keep local data and generated files out of the code archive.
+*
+!*/
+!*.R
+!*.py
+!*.md
+!.gitignore
+!LICENSE
+!requirements.txt
+!renv.lock
+.Rproj.user/
+.venv/
+__pycache__/
