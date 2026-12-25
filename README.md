@@ -1,65 +1,90 @@
-# One Health plasmid ecology
+# Integrated genomic surveillance reveals the multiscale ecology of clinically important resistance plasmids
 
-Selected statistical analyses and figure scripts for the manuscript *Integrated genomic surveillance reveals the multiscale ecology of clinically important resistance plasmids*.
+This repository contains the statistical analysis and plotting scripts used in the study.
 
-This code archive contains **four statistical scripts** and **23 panel scripts**. The statistical scripts isolate the calculations behind selected panels of Figure 5. The panel scripts retain the original plotting logic and, in some cases, repeat calculations or read previously generated results.
+## Repository contents
 
-**Scope.** This release contains code only. It does not include the study data, cached model objects, or all intermediate files. The files passed syntax checks. The analyses and figures have not been rerun from this archive.
+### Analysis scripts
 
-## Statistical analyses
+- `analysis_Mantel_Test.R`\
+  Tests whether differences in microbial community composition correlate with differences in plasmid composition across water samples.
 
-| Panel | R script | Contents |
-| --- | --- | --- |
-| 5a | [Mantel tests](analysis/analysis_Mantel_Test.R) | Correlations between dissimilarity matrices and adjusted P values |
-| 5b | [Community ordination](analysis/analysis_NMDS.R) | Nonmetric multidimensional scaling (NMDS), PERMANOVA and dispersion tests |
-| 5g | [Variation partitioning](analysis/analysis_Variation_Partitioning.R) | Adjusted fractions and a permutation test for the community component |
-| 5h | [Social niche breadth](analysis/analysis_SNB.R) | Observed scores and size-matched random reference distributions |
+- `analysis_NMDS.R`\
+  Uses nonmetric multidimensional scaling (NMDS) to visualize microbial community composition and tests for differences in composition and dispersion among plasmid detection groups.
 
-## Figure index
+- `analysis_SNB.R`\
+  Calculates social niche breadth (SNB) for individual plasmids and generates reference distributions from size-matched random samples.
 
-Each filename starts with its manuscript panel identifier. For example, [Fig5h](figures/figure_5/Fig5h_Plasmid_Social_Niche_Breadth.R) draws the social niche breadth plot from saved tables, while the [analysis script](analysis/analysis_SNB.R) contains the calculation. These scripts are independent excerpts and do not automatically exchange files.
+- `analysis_Variation_Partitioning.R`\
+  Partitions variation in plasmid composition among microbial community composition, habitat and spatiotemporal factors.
 
-| Directory | Panels | Subject |
-| --- | --- | --- |
-| [Figure 1](figures/figure_1/) | a–e | Antibiotic resistance gene (ARG) abundance, composition and isolate summaries |
-| [Figure 2](figures/figure_2/) | b–c | Detection summaries and habitat distributions |
-| [Figure 3](figures/figure_3/) | a–b | Seasonal heatmap and sharing networks |
-| [Figure 4](figures/figure_4/) | a | Host species, sequence types and source annotations |
-| [Figure 5](figures/figure_5/) | a–h | Community associations, diversity, variation partitioning and niche breadth |
-| [Figure 6](figures/figure_6/) | a–e | Abundance, paired comparisons and environmental risk scores |
+### Plotting scripts
 
-The schematic in Figure 2a, the trees in Figure 4b–c and supplementary figures are outside this collection.
+- `Fig1a_Total_ARG_Abundance.R`\
+  Compares total antibiotic resistance gene (ARG) abundance across air and water sampling habitats.
 
-## Software
+- `Fig1b_Clinically_Important_ARG_Abundance.R`\
+  Compares the abundance of clinically important ARGs across habitats.
 
-The manuscript reports R 4.3.1. The R scripts use base and recommended packages, including grid, as well as the following additional packages across the collection.
+- `Fig1c_ARG_Type_Composition.R`\
+  Shows the mean relative abundance of each ARG class across habitats in stacked bar plots.
 
-- Statistics and data handling — `vegan`, `dplyr`, `tidyverse`, `reshape2`
-- Graphics and layout — `ggplot2`, `ggpubr`, `scales`, `scatterpie`, `RColorBrewer`, `egg`, `gtable`, `ComplexHeatmap`, `circlize`
-- Graphics export — `svglite`, `rsvg`
+- `Fig1d_Clinical_ARG_Subtype_Composition.R`\
+  Shows how individual ARG subtypes contribute to the abundance of clinically important ARGs in each habitat.
 
-[Figure 2b](figures/figure_2/Fig2b_Multiomics_Plasmid_Detection.py) uses Python 3 with Matplotlib, NumPy, pandas and PyMuPDF (imported as `fitz`). Figure 3a calls a separate Python helper. Some panels rely on Cairo graphics and locally installed fonts. Package versions are not locked.
+- `Fig1e_Isolate_ARG_Host_Distribution.R`\
+  Uses pie charts to show the number of isolates carrying each ARG subtype and the distribution of bacterial host species by habitat.
 
-## File locations and missing inputs
+- `Fig2b_Multiomics_Plasmid_Detection.py`\
+  Compares plasmid detection by metagenomic and isolate-based profiling and shows detection rates by ARG group and habitat.
 
-The repository groups files by panel for navigation. The scripts retain the study's original relative paths, including UTF-8 directory names. They expect a separate working copy with the corresponding study files. Some scripts write tables and plots alongside inputs and may overwrite earlier outputs.
+- `Fig2c_Plasmid_Habitat_Distribution.R`\
+  Plots a heatmap of detection rates for individual plasmids across habitats.
 
-| Scripts | Location assumptions |
-| --- | --- |
-| Core analyses | Read prepared tables from the R working directory. Results are held in R objects. |
-| Figure 1 | Each panel sets its working directory to a different location under `../12.修正丰度重新绘图/` relative to the script. |
-| Figure 2 | Panel b copies inputs from two sibling project directories. Panel c uses paths relative to its script. |
-| Figures 3–4 | Require prepared tables and annotations. Panel 3a also references `09read_sample_metadata.py` and `01.sample_detailed_info.xlsx`, both absent from this archive. |
-| Figure 5 | Panel b defaults to `01.previous_NMDS_fit.rds`. Panels c and d read the metadata table written by panel b. Several other panels read prepared result tables. |
-| Figure 6 | Scripts search the working directory or its parent for numbered input directories. Each pattern must match exactly one file. |
+- `Fig3a_Plasmid_Habitat_Season_Heatmap.R`\
+  Shows the seasonal occurrence of plasmids in clinical isolates and environmental samples.
 
-## Check the source files
+- `Fig3b_Plasmid_Sharing_Networks.R`\
+  Draws plasmid-sharing networks with nodes labeled by sample type and source.
 
-From the repository root, the following commands check syntax without executing study analyses or reading input data.
+- `Fig4a_Plasmid_Host_and_ST_Distribution.R`\
+  Combines plasmid characteristics, bacterial host species, sequence types and sampling sources in an annotated bubble plot.
 
-```sh
-Rscript --vanilla -e "f <- list.files('.', pattern='[.]R$', recursive=TRUE); stopifnot(length(f)==26); for (p in f) parse(file=p, encoding='UTF-8')"
-python -m py_compile figures/figure_2/Fig2b_Multiomics_Plasmid_Detection.py
-```
+- `Fig5a_Community_Plasmid_Mantel_Correlation.R`\
+  Plots pairwise differences in microbial community and plasmid composition with Mantel test results.
 
-When referencing this code, cite the manuscript and record the Git commit used for your analysis.
+- `Fig5b_Microbial_Community_NMDS.R`\
+  Plots the NMDS ordination of water samples by plasmid detection group and sampling source.
+
+- `Fig5c_MAG_Richness.R`\
+  Compares the richness of metagenome-assembled genomes (MAGs) among plasmid detection groups.
+
+- `Fig5d_MAG_Shannon_Diversity.R`\
+  Compares Shannon diversity among plasmid detection groups.
+
+- `Fig5e_ARG_Group_Community_Associations.R`\
+  Summarizes associations between microbial community composition and plasmid detection by ARG group and aquatic habitat in a heatmap.
+
+- `Fig5f_Individual_Plasmid_Community_Associations.R`\
+  Plots the proportion of variation in microbial community composition associated with each plasmid, distinguishing plasmids detected in one or multiple habitats.
+
+- `Fig5g_Plasmid_Variation_Partitioning.R`\
+  Shows the unique and shared contributions of microbial community composition, habitat and spatiotemporal factors to variation in plasmid composition.
+
+- `Fig5h_Plasmid_Social_Niche_Breadth.R`\
+  Plots observed SNB scores against detection frequency, with reference ranges based on all water samples or only plasmid-positive samples.
+
+- `Fig6a_Overall_Plasmid_Abundance.R`\
+  Compares the total abundance of tracked plasmids across air and water sampling habitats.
+
+- `Fig6b_Clinically_Important_Resistance_Plasmid_Abundance.R`\
+  Compares the abundance of clinically important resistance plasmids among positive samples from different habitats.
+
+- `Fig6c_Paired_Hospital_Community_Plasmid_Abundance.R`\
+  Plots paired comparisons of mean plasmid abundance in air samples from hospitals and nearby communities.
+
+- `Fig6d_Environmental_Resistome_Risk.R`\
+  Compares resistome risk scores across air and water sampling habitats.
+
+- `Fig6e_Hospital_Surface_Swab_Resistome_Risk.R`\
+  Compares resistome risk scores across five categories of hospital surfaces.
